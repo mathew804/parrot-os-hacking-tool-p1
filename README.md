@@ -1,6 +1,6 @@
 # Parrot OS Hacking Tool p1
 
-A cybersecurity reference app for browsing vulnerabilities, security tools, concepts, and a glossary.
+A cybersecurity reference app for browsing vulnerabi   lities, security tools, concepts, and a glossary.
 
 ## Features
 
