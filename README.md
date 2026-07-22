@@ -1,4 +1,4 @@
-# Parrot OS Hacking Tool
+# Parrot OS Hacking and Kali Linux Hacking Tool
 
 **This is for download and using hacks on Parrot OS and Kali Linux.**
 
