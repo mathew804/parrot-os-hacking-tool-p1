@@ -35,7 +35,7 @@ A cybersecurity reference web app for browsing security tools, vulnerabilities, 
 
 | Platform | URL |
 |:---:|:---:|
-| 🌐 **Tools Directory** | [https://parrot-hacking-tool--miue054.replit.app/tools](https://parrot-hacking-tool--miue054.replit.app/tools) |
+| 🌐 **Tools Directory** | [https://parrot-hacking-tool--miue054.replit.app/tools](https://readme-3-d-hack--mathiueja.replit.app) |
 
 [![Launch App](https://img.shields.io/badge/%E2%96%B6%20LAUNCH%20TOOLS%20DIRECTORY-00ff41?style=for-the-badge&logoColor=black)](https://parrot-hacking-tool--miue054.replit.app/tools)
 
