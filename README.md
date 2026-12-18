@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>🌐 Website:</b> <a href="https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/">https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/</a>
+  <b>[🚀 Click Here to Open Kali & Parrot Tools Guide](https://mathew804.github.io/parrot-os-hacking-tool-p1/toolsindex.html)</a>
 </p>
 
 <p align="center"><img src="divider.svg" alt="" width="100%" height="4"></p>
