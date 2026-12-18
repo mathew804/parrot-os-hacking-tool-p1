@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kali & Parrot Tools Guide</title>
+<style>
+  :root{--bg:#0b0f14;--card:#121923;--line:#1f2b3a;--text:#d7e2ee;--muted:#8aa0b6;--accent:#2ee59d;--code:#0a0d12}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+  header{padding:40px 16px 24px;text-align:center;border-bottom:1px solid var(--line)}
+  h1{margin:0 0 8px;font-size:2rem;color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+  header p{margin:0 auto;max-width:640px;color:var(--muted)}
+  .warn{max-width:900px;margin:20px auto;padding:12px 16px;border:1px solid #6b4a1a;background:#241a0b;color:#f0c987;border-radius:8px;font-size:.92rem}
+  main{max-width:1000px;margin:0 auto;padding:0 16px 60px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+  input[type=search]{flex:1;min-width:200px;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}
+  .chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-size:.9rem}
+  .chip.on{background:var(--accent);color:#04130c;border-color:var(--accent);font-weight:600}
+  section.install{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:24px}
+  section.install h2{margin:0 0 8px;font-size:1.1rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+  .tool h3{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-size:1.1rem}
+  .tag{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .tool p{margin:0;font-size:.92rem;color:var(--text)}
+  pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;font-size:.82rem}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace}
+  .links{margin-top:auto;display:flex;gap:12px;font-size:.88rem}
+  a{color:#6cb6ff;text-decoration:none} a:hover{text-decoration:underline}
+  .empty{display:none;color:var(--muted);text-align:center;padding:30px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <h1>&gt;_ Kali &amp; Parrot Tools Guide</h1>
+  <p>A quick reference to the most-used security tools in Kali Linux and Parrot OS: what they do, how to install them, a basic example, and links to the full guides.</p>
+</header>
+
+<div class="warn">⚠️ <strong>For education and authorized testing only.</strong> Only scan or test systems you own or have written permission to test. Practice legally in labs like your own VMs, Hack The Box, TryHackMe or DVWA.</div>
+
+<main>
+  <section class="install">
+    <h2>Installing any tool</h2>
+    <p style="margin:0 0 8px;color:var(--muted)">Both Kali and Parrot are Debian-based and use <code>apt</code>. Most tools come pre-installed; if one is missing:</p>
+<pre><code>sudo apt update
+sudo apt install &lt;tool-name&gt;
+# Kali: install whole groups
+sudo apt install kali-tools-top10
+# Parrot: install groups
+sudo apt install parrot-tools-full</code></pre>
+    <p style="margin:8px 0 0;font-size:.9rem">Official docs: <a href="https://www.kali.org/docs/" target="_blank" rel="noopener">Kali Docs</a> · <a href="https://www.kali.org/tools/" target="_blank" rel="noopener">Kali Tools list</a> · <a href="https://parrotsec.org/docs/" target="_blank" rel="noopener">Parrot Docs</a></p>
+  </section>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search tools (e.g. nmap, wifi, password)…">
+  </div>
+  <div class="controls" id="chips"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No tools match your search.</div>
+</main>
+
+<footer>Made for learning ethical hacking · Edit the <code>TOOLS</code> array in this file to add more tools.</footer>
+
+<script>
+const TOOLS = [
+ {n:"nmap",c:"Information Gathering",d:"Network scanner for discovering hosts, open ports and services.",i:"sudo apt install nmap",e:"nmap -sV 192.168.1.0/24",k:"nmap",u:"https://nmap.org/book/man.html"},
+ {n:"theHarvester",c:"Information Gathering",d:"Collects emails, subdomains and names from public sources (OSINT).",i:"sudo apt install theharvester",e:"theHarvester -d example.com -b duckduckgo",k:"theharvester",u:"https://github.com/laramies/theHarvester"},
+ {n:"recon-ng",c:"Information Gathering",d:"Modular web reconnaissance framework, similar in feel to Metasploit.",i:"sudo apt install recon-ng",e:"recon-ng",k:"recon-ng",u:"https://github.com/lanmaster53/recon-ng"},
+ {n:"enum4linux",c:"Information Gathering",d:"Enumerates information from Windows and Samba systems.",i:"sudo apt install enum4linux",e:"enum4linux -a TARGET_IP",k:"enum4linux",u:"https://github.com/CiscoCXSecurity/enum4linux"},
+ {n:"Wireshark",c:"Sniffing & Analysis",d:"Graphical packet analyzer to inspect network traffic.",i:"sudo apt install wireshark",e:"wireshark",k:"wireshark",u:"https://www.wireshark.org/docs/"},
+ {n:"tcpdump",c:"Sniffing & Analysis",d:"Command-line packet capture tool.",i:"sudo apt install tcpdump",e:"sudo tcpdump -i eth0 -c 20",k:"tcpdump",u:"https://www.tcpdump.org/manpages/tcpdump.1.html"},
+ {n:"Bettercap",c:"Sniffing & Analysis",d:"Network monitoring and man-in-the-middle framework for lab testing.",i:"sudo apt install bettercap",e:"sudo bettercap -iface eth0",k:"bettercap",u:"https://www.bettercap.org/"},
+ {n:"Nikto",c:"Web Application",d:"Web server scanner that checks for outdated software and misconfigurations.",i:"sudo apt install nikto",e:"nikto -h http://target.local",k:"nikto",u:"https://github.com/sullo/nikto/wiki"},
+ {n:"SQLmap",c:"Web Application",d:"Automates detection of SQL injection flaws in web apps.",i:"sudo apt install sqlmap",e:"sqlmap -u \"http://target.local/page?id=1\" --batch",k:"sqlmap",u:"https://github.com/sqlmapproject/sqlmap/wiki/Usage"},
+ {n:"Burp Suite",c:"Web Application",d:"Intercepting proxy for testing web application security.",i:"sudo apt install burpsuite",e:"burpsuite",k:"burpsuite",u:"https://portswigger.net/burp/documentation"},
+ {n:"Gobuster",c:"Web Application",d:"Brute-forces directories, files and subdomains.",i:"sudo apt install gobuster",e:"gobuster dir -u http://target.local -w /usr/share/wordlists/dirb/common.txt",k:"gobuster",u:"https://github.com/OJ/gobuster"},
+ {n:"ffuf",c:"Web Application",d:"Fast web fuzzer for content discovery and parameter testing.",i:"sudo apt install ffuf",e:"ffuf -u http://target.local/FUZZ -w /usr/share/wordlists/dirb/common.txt",k:"ffuf",u:"https://github.com/ffuf/ffuf"},
+ {n:"WPScan",c:"Web Application",d:"WordPress vulnerability scanner.",i:"sudo apt install wpscan",e:"wpscan --url http://target.local",k:"wpscan",u:"https://github.com/wpscanteam/wpscan"},
+ {n:"Metasploit",c:"Exploitation",d:"Framework for developing and running exploit modules in authorized tests.",i:"sudo apt install metasploit-framework",e:"msfconsole",k:"metasploit-framework",u:"https://docs.metasploit.com/"},
+ {n:"SET",c:"Exploitation",d:"Social-Engineer Toolkit for phishing-awareness simulations.",i:"sudo apt install set",e:"sudo setoolkit",k:"set",u:"https://github.com/trustedsec/social-engineer-toolkit"},
+ {n:"Aircrack-ng",c:"Wireless",d:"Suite for auditing Wi-Fi security on networks you own.",i:"sudo apt install aircrack-ng",e:"sudo airmon-ng",k:"aircrack-ng",u:"https://www.aircrack-ng.org/documentation.html"},
+ {n:"John the Ripper",c:"Passwords",d:"Password hash cracker for auditing weak passwords.",i:"sudo apt install john",e:"john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt",k:"john",u:"https://www.openwall.com/john/doc/"},
+ {n:"Hashcat",c:"Passwords",d:"GPU-accelerated password recovery tool.",i:"sudo apt install hashcat",e:"hashcat -m 0 hash.txt wordlist.txt",k:"hashcat",u:"https://hashcat.net/wiki/"},
+ {n:"Hydra",c:"Passwords",d:"Online login brute-forcer for testing credential strength.",i:"sudo apt install hydra",e:"hydra -l user -P pass.txt ssh://TARGET_IP",k:"hydra",u:"https://github.com/vanhauser-thc/thc-hydra"},
+ {n:"Autopsy",c:"Forensics",d:"Digital forensics platform for analyzing disk images.",i:"sudo apt install autopsy",e:"sudo autopsy",k:"autopsy",u:"https://sleuthkit.org/autopsy/docs.php"}
+];
+const cats=["All",...new Set(TOOLS.map(t=>t.c))];
+let cat="All";
+const grid=document.getElementById("grid"),q=document.getElementById("q"),chips=document.getElementById("chips"),empty=document.getElementById("empty");
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function render(){
+  const term=q.value.toLowerCase();
+  const list=TOOLS.filter(t=>(cat==="All"||t.c===cat)&&(t.n+t.d+t.c).toLowerCase().includes(term));
+  grid.innerHTML=list.map(t=>`<article class="tool"><span class="tag">${esc(t.c)}</span><h3>${esc(t.n)}</h3><p>${esc(t.d)}</p>
+  <pre><code>${esc(t.i)}</code></pre><pre><code>${esc(t.e)}</code></pre>
+  <div class="links"><a href="https://www.kali.org/tools/${t.k}/" target="_blank" rel="noopener">Kali page</a><a href="${t.u}" target="_blank" rel="noopener">How to use ↗</a></div></article>`).join("");
+  empty.style.display=list.length?"none":"block";
+}
+chips.innerHTML=cats.map(c=>`<button class="chip${c===cat?" on":""}" data-c="${c}">${c}</button>`).join("");
+chips.onclick=e=>{if(!e.target.dataset.c)return;cat=e.target.dataset.c;[...chips.children].forEach(b=>b.classList.toggle("on",b.dataset.c===cat));render();};
+q.oninput=render;render();
+</script>
+</body>
+</html>
